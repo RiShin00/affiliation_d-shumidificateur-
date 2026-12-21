@@ -28,14 +28,14 @@
   "roulettes": "Roulettes oui ; poignée de transport dissimulée",
   "garantie": "5 ans incluse (fabricant)",
   "prix": 289.99,
-  "marchand": "Meaco Europe (eu.meaco.com, livraison France DPD 2-3 jours annoncée ; rupture signalée sur une variante lors de la recherche)",
+  "marchand": "Meaco Europe (eu.meaco.com)",
   "url_prix": "https://eu.meaco.com/fr/collections/deshumidificateurs-pour-le-sechage-du-linge/products/meacodry-arete-one-20l-luftentfeuchter-luftreiniger?variant=54010787332481",
   "sources": [
    "https://eu.meaco.com/fr/collections/deshumidificateurs-pour-le-sechage-du-linge/products/meacodry-arete-one-20l-luftentfeuchter-luftreiniger?variant=54010787332481",
    "https://www.fnac.com/mp53101028/Deshumidificateur-purificateur-d-air-MeacoDry-Arete-One-20L-efficacite-energetique-ideal-pour-les-maisons-de-4-chambres-silencieux-a-38-dB/w-4?oref=a8588ebb-ce0f-0b1d-30dd-ec8cb1d80487"
   ],
   "notes": "Prix revendeurs FR observés plus élevés (324,72 € Fnac marketplace, 347,10 € Darty marketplace). Poids revendeurs : 15 kg.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 25,
    "bruit": 13,
@@ -101,14 +101,14 @@
   "roulettes": "Roulettes oui ; poignée de transport dissimulée",
   "garantie": "5 ans incluse (fabricant)",
   "prix": 249.99,
-  "marchand": "Meaco Europe (eu.meaco.com, livraison France DPD 2-3 jours annoncée, en stock)",
+  "marchand": "Meaco Europe (eu.meaco.com)",
   "url_prix": "https://eu.meaco.com/fr/collections/luftentfeuchter-fur-zuhause/products/meacodry-arete-two-12l-luftentfeuchter-luftreiniger",
   "sources": [
    "https://eu.meaco.com/fr/collections/luftentfeuchter-fur-zuhause/products/meacodry-arete-two-12l-luftentfeuchter-luftreiniger",
    "https://www.castorama.fr/departments/d-shumidificateur-meacodry-arete-two-12l-app-silencieux-hepa-s-chage-linge-id-al-1-3-chambres-/5060409604600_CAFR.prd"
   ],
   "notes": "Vendu en France confirmé (site fabricant FR + Castorama). Poids revendeurs : 10,9 kg.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 19,
    "bruit": 15,
@@ -172,14 +172,14 @@
   "roulettes": "Roulettes oui ; poignée de transport dissimulée",
   "garantie": "5 ans incluse (fabricant)",
   "prix": 209.99,
-  "marchand": "Meaco Europe (eu.meaco.com, livraison France DPD 2-3 jours annoncée)",
+  "marchand": "Meaco Europe (eu.meaco.com)",
   "url_prix": "https://eu.meaco.com/fr/collections/luftentfeuchter-fur-zuhause/products/meacodryarete1-12leu?variant=54010524631425",
   "sources": [
    "https://eu.meaco.com/fr/collections/luftentfeuchter-fur-zuhause/products/meacodryarete1-12leu?variant=54010524631425",
    "https://www.castorama.fr/mkp/d-shumidificateur-purificateur-meacodry-arete-one-12l-silencieux-hepa-basse-conso-stop-humidit-moisissure-/5060409602958_CAFR.prd"
   ],
   "notes": "La fiche fabricant actuelle affiche un tableau d'extraction avec une ligne 10 °C/60 % incohérente (8,33 L) ; valeurs revendeurs cohérentes : 1,95 L/j à 10 °C/60 %. Poids revendeurs : 10,9 kg.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 19,
    "bruit": 15,
@@ -242,15 +242,15 @@
   "poids": 10.0,
   "roulettes": "4 roulettes oui ; poignée oui (fiches FR)",
   "garantie": "non publié (plan de protection 3 ans en option payante sur la boutique fabricant)",
-  "prix": 159.99,
-  "marchand": "Pro Breeze Europe (eu.probreeze.com, en stock ; livraison gratuite annoncée pour l'Allemagne, livraison France à confirmer — 149,99 € relevé sur Amazon.fr le 21/12/2026 par un comparateur FR)",
-  "url_prix": "https://eu.probreeze.com/products/omnidry-12l-quiet-dehumidifier-with-max-extraction",
+  "prix": 149.99,
+  "marchand": "Amazon.fr",
+  "url_prix": "https://www.amazon.fr/dp/B0D5MVQBCR",
   "sources": [
    "https://eu.probreeze.com/products/omnidry-12l-quiet-dehumidifier-with-max-extraction",
    "https://queldeshumidificateur.com/pro-breeze-12l-avis/"
   ],
   "notes": "Trois variantes 12L coexistent (standard PB-18-EU, version application PB-D-18-WF, noire PB-D-18B) plus un ancien PB-06-EU-FBA-2 à réservoir 1,8 L : ne pas mélanger les fiches.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 18,
    "bruit": 13,
@@ -461,15 +461,15 @@
   "roulettes": "Roulettes pivotantes 360° oui ; poignées oui",
   "garantie": "2 ans fabricant",
   "prix": 149.99,
-  "marchand": "Cdiscount (vendeur marketplace basé à Paris, en stock)",
-  "url_prix": "https://www.cdiscount.com/bricolage/climatisation/comfee-deshumidificateur-portable-10l-jour-reserv/f-166130301-aaatv01751.html?o=4237039024&p=129.99",
+  "marchand": "Amazon.fr",
+  "url_prix": "https://www.amazon.fr/dp/B0D9Q47D87",
   "sources": [
    "https://www.comfee.fr/en/comfee-aqua-dry-10l-ultra-quiet-compact-dehumidifier/",
    "https://www.cdiscount.com/bricolage/climatisation/comfee-deshumidificateur-portable-10l-jour-reserv/f-166130301-aaatv01751.html?o=4237039024&p=129.99",
    "https://manuals.plus/m/052bd9d3c27d53de04429927315df56d537497229fe5007cb8c76ffe0f6fea86_optim.pdf"
   ],
   "notes": "Attention doublon de références : comfee.fr présente l'Aqua Dry 10L sous la référence MDDN-10DEN7 avec les mêmes dimensions/poids que le CDDOE-10DEN7-QA3 vendu en France ; le MDDN-10DEN7 d'autres fiches affiche réservoir 2,1 L et 44,5 dB. Ne pas fusionner sans vérification.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 15,
    "bruit": 13,
@@ -532,16 +532,16 @@
   "poids": 9.5,
   "roulettes": "4 roulettes rotatives 360° et poignée",
   "garantie": "2 ans (revendeur FR Cdiscount) ; site fabricant : 12 mois sur modèles voisins, à confirmer",
-  "prix": 86,
+  "prix": 99.99,
   "marchand": "ManoMano.fr (vendu par Shinco)",
-  "url_prix": "https://www.manomano.fr/p/shinco-wifi-dshumidificateur-portable-50ljour-avec-pompe-de-relevage-purificateur-dair-filter-charbon-actif-minuterie-24h-drainage-continu-fonction-sche-linge-blanc-48413657?model_id=55603782",
+  "url_prix": "https://www.manomano.fr/p/shinco-wifi-dshumidificateur-portable-50ljour-avec-pompe-de-relevage-purificateur-dair-filter-charbon-actif-minuterie-24h-drainage-continu-fonction-sche-linge-blanc-48413657",
   "sources": [
    "https://shincoglobal.com/product-category/dehumidifier/",
    "https://www.amazon.fr/dp/B09Q24NSNK/ref=cm_sw_r_mwn_dp_MS6CD5FF8KR32AKQRBS6",
    "https://www.manomano.fr/p/shinco-wifi-dshumidificateur-portable-50ljour-avec-pompe-de-relevage-purificateur-dair-filter-charbon-actif-minuterie-24h-drainage-continu-fonction-sche-linge-blanc-48413657?model_id=55603782"
   ],
   "notes": "Choisi car modèle 10 L exact vendu en France (ManoMano/Amazon.fr/Cdiscount) ; le SDO-16D 16 L du site fabricant est en rupture et prix en dollars, pas de prix FR vérifié. Pas de fiche technique fabricant détaillée trouvée pour le YDL5-10D : conditions de mesure, plage de température et IP non publiés.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 14,
    "bruit": 11,
@@ -744,16 +744,16 @@
   "poids": 15.0,
   "roulettes": "Roulettes oui ; poignée de transport oui",
   "garantie": "2 ans (revendeurs FR)",
-  "prix": 282.06,
-  "marchand": "idealo.fr (comparateur, 2 offres neuves, prix le plus bas affiché le 21/12/2026 ; prix Amazon.fr non affiché sans panier)",
-  "url_prix": "https://www.idealo.fr/prix/202070908/comfee-mddf-16den7-wf.html",
+  "prix": null,
+  "marchand": "Amazon.fr (prix non vérifié le 22/12/2026 : offre principale introuvable, revendeurs chers seulement)",
+  "url_prix": "https://www.amazon.fr/dp/B07MQ2MFGC",
   "sources": [
    "https://www.buildex.cz/data/uploaded-files/MDDF-16DEN7-English.pdf",
    "https://www.idealo.fr/prix/202070908/comfee-mddf-16den7-wf.html",
    "https://www.amazon.fr/Comfee-MDDF-16DEN7-WF-Humidificateur-dair-Blanc/dp/B07MQ2MFGC/ref=pd_ci_mcx_pspc_dp_d_2_t_5?pd_rd_w=z6QVo&content-id=amzn1.sym.d4cf1f6d-1cc9-4006-b582-64dfe10b1e46&pf_rd_p=d4cf1f6d-1cc9-4006-b582-64dfe10b1e46&pf_rd_r=11AEBEB6M42A4RJAG1SW&pd_rd_wg=4UIQY&pd_rd_r=80f307b9-0e02-4bf7-835c-640a7368a7a5&pd_rd_i=B07MQ2MFGC"
   ],
   "notes": "Fiche fabricant retrouvée = fiche technique Midea Europe du MDDF-16DEN7 (sans mention WF). Prix FR très variables selon sources (192-307 €) : à revérifier en direct avant publication.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 22,
    "bruit": 9,
@@ -817,7 +817,7 @@
   "roulettes": "Roulettes oui ; poignées de levage oui (notice variante WF)",
   "garantie": "2 ans (boutique De'Longhi FR)",
   "prix": 319.0,
-  "marchand": "De'Longhi France (boutique officielle, en stock, éco-participation 14,68 € mentionnée)",
+  "marchand": "De'Longhi France (boutique officielle)",
   "url_prix": "https://www.delonghi.com/fr-fr/p/tasciugo-ariadry-multi-multi-deshumidificateur-tasciugo-ariadry-ddsx220/DDSX220.html?pid=0148520202",
   "sources": [
    "https://www.delonghi.com/fr-fr/p/tasciugo-ariadry-multi-multi-deshumidificateur-tasciugo-ariadry-ddsx220/DDSX220.html?pid=0148520202",
@@ -825,7 +825,7 @@
    "https://www.galaxus.fr/fr/s2/product/delonghi-ddsx220-90-m-20-l24h-deshumidificateur-11547271"
   ],
   "notes": "Page fabricant FR pauvre en données techniques (pas de tableau complet accessible) : bruit, conso, dimensions et poids viennent de revendeurs FR. Poids Fnac : 13,2 kg.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 24,
    "bruit": 7,
@@ -962,8 +962,8 @@
   "poids": 11.0,
   "roulettes": "roulettes et poignées latérales",
   "garantie": "2 ans (revendeurs FR)",
-  "prix": 185.81,
-  "marchand": "Leroy Merlin (marketplace)",
+  "prix": 199,
+  "marchand": "Leroy Merlin (offre principale visible le 22/12/2026 ; JSON-LD encore à 185,81 €)",
   "url_prix": "https://www.leroymerlin.fr/produits/deshumidificateur-aquaria-s1-16-p-16l-24h-75m3-89144814.html",
   "sources": [
    "https://www.olimpiasplendid.fr:443/media/files/7210_FR22_Aquaria_S1_10_P.pdf",
@@ -971,7 +971,7 @@
    "https://www.leroymerlin.fr/produits/deshumidificateur-aquaria-s1-16-p-16l-24h-75m3-89144814.html"
   ],
   "notes": "Modèle actuel vendu en France sous le nom Aquaria S1 16 P ; l'ancien Aquaria 16 (cod. 01440, R410A, 305x464x261, 12 kg) est une autre génération, ne pas mélanger les fiches. Fiche fabricant FR du S1 10 P contenant le tableau complet S1 10/12/14/16/20/24 P.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 22,
    "bruit": 11,
@@ -1106,15 +1106,15 @@
   "poids": 15.0,
   "roulettes": "poignées de transport et roulettes directionnelles",
   "garantie": "non publié",
-  "prix": 174.99,
-  "marchand": "Trotec France (boutique fabricant)",
-  "url_prix": "https://fr.trotec.com/produits-et-services/machines-homecomfort/les-deshumidificateurs/deshumidificateurs-a-condensation-serie-ttk/ttk66e",
+  "prix": 201.99,
+  "marchand": "Amazon.fr",
+  "url_prix": "https://www.amazon.fr/dp/B06Y5PTJFN",
   "sources": [
    "https://fr.trotec.com/produits-et-services/machines-homecomfort/les-deshumidificateurs/deshumidificateurs-a-condensation-serie-ttk/ttk66e",
    "https://danthermgroup.zendesk.com/hc/fr/articles/22913471090844-TTK-54-E-TTK-66-E-INSTRUCTIONS"
   ],
   "notes": "Notice TTK 54 E / TTK 66 E : 20 l/24h et 46 dB(A), cohérent avec la fiche site.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 24,
    "bruit": 7,
@@ -1465,14 +1465,14 @@
   "poids": 9.5,
   "roulettes": "roues oui (5 roues selon descriptif Leroy Merlin), poignée pliable",
   "garantie": "2 ans",
-  "prix": 319.9,
-  "marchand": "Leroy Merlin (en ligne uniquement)",
-  "url_prix": "https://www.leroymerlin.fr/produits/deshumidificateur-air-rowenta-dh4236f0-84541630.html",
+  "prix": null,
+  "marchand": "indisponible au prix vérifié le 22/12/2026 (Leroy Merlin 319,90 € en rupture, Amazon sans offre confirmée)",
+  "url_prix": "https://www.amazon.fr/dp/B084BGY8YQ",
   "sources": [
    "https://media.adeo.com/marketplace/LMFR/84541630/c119b243-f90e-4fe4-9533-6b63cfc276e4.pdf"
   ],
   "notes": "Fiche fabricant Rowenta hébergée par Adeo/Leroy Merlin, datée 2021-03-19. Prix FR très dispersés selon marchands (modèle ancien) : revérifier avant publication.",
-  "date": "21/12/2026",
+  "date": "22/12/2026",
   "scores": {
    "capacite": 21,
    "bruit": 2,

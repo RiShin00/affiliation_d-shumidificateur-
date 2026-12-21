@@ -13,12 +13,17 @@ def eur(v): return f"{v:,.2f} €".replace(',',' ').replace('.',',').replace(' 0
 def esc(s): return html.escape(str(s))
 AMAZON_TAG='deshumidificateurappart-21'
 ASINS={k:v.get('asin') for k,v in json.load(open(f'{SITE}/asins-amazon.json')).items()}
-def search_url(p):
+LIENS=json.load(open(f'{SITE}/liens-marchands.json'))
+def buy_link(p):
+    # Lien direct fiche produit uniquement, jamais de recherche : marchand au bon prix d'abord, sinon Amazon dp tagué.
+    m=LIENS.get(p['slug'])
+    if m: return m['url'],m['badge']
     asin=ASINS.get(p['slug'])
-    if asin: return f'https://www.amazon.fr/dp/{asin}?tag='+AMAZON_TAG
-    return 'https://www.amazon.fr/s?k='+urllib.parse.quote_plus(p['nom']+' déshumidificateur')+'&tag='+AMAZON_TAG
+    if asin: return f'https://www.amazon.fr/dp/{asin}?tag='+AMAZON_TAG,'amazon'
+    raise KeyError('aucun lien direct pour '+p['slug'])
 def price_link(p,txt='Voir le prix ›'):
-    return f'<a class="price" href="{search_url(p)}" rel="sponsored nofollow" target="_blank">{txt} <span class="amz" aria-label="chez Amazon">amazon</span></a>'
+    url,badge=buy_link(p)
+    return f'<a class="price" href="{esc(url)}" rel="sponsored nofollow" target="_blank">{txt} <span class="amz" aria-label="chez {esc(badge)}">{esc(badge)}</span></a>'
 def img(p,cls=''):
     if os.path.exists(f"{SITE}/assets/{p['slug']}.jpg"):
         return f'<img src="/assets/{p["slug"]}.svg" alt="Photo du déshumidificateur {esc(p["nom"])}" width="800" height="800" loading="lazy">'

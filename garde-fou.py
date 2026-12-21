@@ -23,10 +23,13 @@ for path,h in pages:
     if 'Partenaire Amazon' not in h.split('<footer>')[-1]: problems.append(f'{path} mention Partenaire Amazon absente du pied de page')
     for bad in ['prix indicatif','élimine les moisissures','guérit','air pur garanti','testé chez moi pendant']:
         if bad in h.lower() and 'aucun' not in h.lower().split(bad)[0][-40:]: problems.append(f'{path} formulation interdite: {bad}')
-    for a in re.findall(r'<a [^>]*href="(https://www\.amazon\.fr[^"]*)"[^>]*>',h):
-        tag=re.search(r'<a [^>]*href="'+re.escape(a)+r'"[^>]*>',h).group()
-        if 'rel="sponsored nofollow"' not in tag: problems.append(f'{path} lien prix sans sponsored: {a}')
-        if 'amazon.fr' in a and 'tag=deshumidificateurappart-21' not in a: problems.append(f'{path} lien Amazon sans tag: {a}')
+    if 'amazon.fr/s?' in h: problems.append(f'{path} lien recherche Amazon interdit')
+    for a in re.findall(r'<a class="price" href="([^"]*)"[^>]*>(.*?)</a>',h):
+        url,inner=a
+        tag=re.search(r'<a class="price" href="'+re.escape(url)+r'"[^>]*>',h).group()
+        if 'rel="sponsored nofollow"' not in tag: problems.append(f'{path} lien prix sans sponsored: {url}')
+        if 'amazon.fr' in url and ('/dp/' not in url or 'tag=deshumidificateurappart-21' not in url): problems.append(f'{path} lien Amazon non direct ou sans tag: {url}')
+        if 'class="amz"' not in inner: problems.append(f'{path} lien prix sans badge marchand: {url}')
     for ld in re.findall(r'application/ld\+json">(.*?)</script>',h):
         try:
             d=json.loads(ld)
