@@ -12,7 +12,11 @@ def capfmt(v):
 def eur(v): return f"{v:,.2f} €".replace(',',' ').replace('.',',').replace(' 00','') if v else 'Prix non vérifié'
 def esc(s): return html.escape(str(s))
 AMAZON_TAG='deshumidificateurappart-21'
-def search_url(p): return 'https://www.amazon.fr/s?k='+urllib.parse.quote_plus(p['nom']+' déshumidificateur')+'&tag='+AMAZON_TAG
+ASINS={k:v.get('asin') for k,v in json.load(open(f'{SITE}/asins-amazon.json')).items()}
+def search_url(p):
+    asin=ASINS.get(p['slug'])
+    if asin: return f'https://www.amazon.fr/dp/{asin}?tag='+AMAZON_TAG
+    return 'https://www.amazon.fr/s?k='+urllib.parse.quote_plus(p['nom']+' déshumidificateur')+'&tag='+AMAZON_TAG
 def price_link(p,txt='Voir le prix ›'):
     return f'<a class="price" href="{search_url(p)}" rel="sponsored nofollow" target="_blank">{txt} <span class="amz" aria-label="chez Amazon">amazon</span></a>'
 def img(p,cls=''):

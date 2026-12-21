@@ -1,0 +1,218 @@
+{
+ "meacodry-arete-one-20l": {
+  "nom": "MeacoDry Arete One 20L",
+  "asin": "B0DW3Y875V",
+  "url_dp": "https://www.amazon.fr/dp/B0DW3Y875V",
+  "source": "https://surlepodium.fr/classement/meilleurs-deshumidificateurs (lien Amazon de l’entrée Arete One 20L Warm Pebble vers amazon.fr/dp/B0DW3Y875V)",
+  "prix_amazon": null,
+  "prix_site": 289.99,
+  "note": "Prix Amazon indicatif env. 329 € (lequelprendre, 06/12/2026, non retenu comme prix fiable) contre 289,99 € affichés. Deux fiches Amazon signalées pour ce modèle : vérifier 20L et prise européenne sur la fiche avant publication."
+ },
+ "meacodry-arete-two-12l": {
+  "nom": "MeacoDry Arete Two 12L",
+  "asin": "B0D2Q8DF1M",
+  "url_dp": "https://www.amazon.fr/dp/B0D2Q8DF1M",
+  "source": "https://www.lescarnetssante.fr/test-du-deshumidificateur-meacodry-arete-two-12l-efficacite-et-connectivite (fiche Amazon.fr reprise : titre exact, ASIN, mise en ligne Amazon.fr 26/04/2024)",
+  "prix_amazon": null,
+  "prix_site": 249.99,
+  "note": "Ambiguïté mineure : un extrait ubuy associe cet ASIN à un titre Arete One 6L, probable erreur de scraping ; autres sources : Two 12L."
+ },
+ "meacodry-arete-one-12l": {
+  "nom": "MeacoDry Arete One 12L",
+  "asin": "B09TBKCCSS",
+  "url_dp": "https://www.amazon.fr/dp/B09TBKCCSS",
+  "source": "https://deshumidificateurelectrique.com/ (bouton Voir sur Amazon Meaco Arete One 12L vers amazon.fr/dp/B09TBKCCSS)",
+  "prix_amazon": null,
+  "prix_site": 209.99,
+  "note": "Alerte prix : offre Amazon relevée le 26/10/2026 à partir de 362,52 € sans offre principale (revendeurs) contre 209,99 € affichés. Fiche existante mais offre directe possiblement chère/absente : vérifier visuellement."
+ },
+ "pro-breeze-omnidry-12l": {
+  "nom": "Pro Breeze OmniDry 12L",
+  "asin": "B0D5MVQBCR",
+  "url_dp": "https://www.amazon.fr/dp/B0D5MVQBCR",
+  "source": "Résultat de recherche Amazon.fr, titre exact Pro Breeze OmniDry 12L/Jour réservoir 2L, modèle PB-06-D24",
+  "prix_amazon": null,
+  "prix_site": 159.99,
+  "note": "Ne pas confondre avec B0F4DXSDGX, autre Pro Breeze 12L réservoir 1,8 L sans mention OmniDry. Prix 154,99 € vu dans un crawl ancien, non retenu."
+ },
+ "de-longhi-dexd214f": {
+  "nom": "De'Longhi DEXD214F",
+  "asin": null,
+  "url_dp": null,
+  "source": null,
+  "prix_amazon": null,
+  "prix_site": 309.0,
+  "note": "Introuvable sur Amazon.fr (référence, EAN, code produit cherchés). Seuls voisins DEXD216RF/DEXD214RF/DEXD216F existent : ne pas substituer. Garder lien recherche tagué."
+ },
+ "wood-s-mdk21": {
+  "nom": "Wood's MDK21",
+  "asin": null,
+  "url_dp": null,
+  "source": null,
+  "prix_amazon": null,
+  "prix_site": 289,
+  "note": "Introuvable sur Amazon.fr ; vu chez Galaxus et fabricant seulement. Candidat B07TV7W1SS sur manuals.plus non confirmé, données incohérentes : ne pas utiliser. Garder lien recherche tagué."
+ },
+ "comfee-cddoe-10den7-qa3-aqua-dry": {
+  "nom": "Comfee CDDOE-10DEN7-QA3 Aqua Dry",
+  "asin": "B0D9Q47D87",
+  "url_dp": "https://www.amazon.fr/dp/B0D9Q47D87",
+  "source": "https://www.zerobluff.fr/bon-plan/comfee-cddoe-10den7-qa3-eu (149,99 € chez Amazon le 21/12/2026, lien vers amazon.fr/dp/B0D9Q47D87)",
+  "prix_amazon": 149.99,
+  "prix_site": 149.99,
+  "note": "Ne pas confondre avec Aqua Dry 12 CDDOE-12DEN7-QA3 = B0D9Q5C41T."
+ },
+ "shinco-ydl5-10d": {
+  "nom": "Shinco YDL5-10D",
+  "asin": "B09Q24NSNK",
+  "url_dp": "https://www.amazon.fr/dp/B09Q24NSNK",
+  "source": "Sources du catalogue : https://www.amazon.fr/dp/B09Q24NSNK ; fiche confirmée par recherche web (numéro de modèle YDL5-10D, ASIN B09Q24NSNK)",
+  "prix_amazon": 99.99,
+  "prix_site": 86,
+  "note": "Prix Amazon.fr vu 99,99 € contre 86 € affichés sur le site."
+ },
+ "rowenta-extreme-dry-compact-dh5260f0": {
+  "nom": "Rowenta Extrême Dry Compact+ DH5260F0",
+  "asin": null,
+  "url_dp": null,
+  "source": "Candidat B0F1W9Q5NQ vu sur amazon.es via https://compraconsentido.es/hogar/deshumidificadores/rowenta-dh5260f0-opiniones/ et manuals.plus, aucune URL amazon.fr/dp vue",
+  "prix_amazon": null,
+  "prix_site": 299.99,
+  "note": "Introuvable confirmé sur Amazon.fr à ce stade : candidat ASIN B0F1W9Q5NQ (Amazon.es) à tester manuellement sur amazon.fr/dp/B0F1W9Q5NQ avant tout usage ; sinon garder lien recherche tagué."
+ },
+ "air-me-madine-12l": {
+  "nom": "air&me MADINE 12L",
+  "asin": null,
+  "url_dp": null,
+  "source": null,
+  "prix_amazon": null,
+  "prix_site": 199,
+  "note": "Introuvable sur Amazon.fr (nom exact, EAN, amazon.fr cherchés) ; distribution fabricant/enseignes. Garder lien recherche tagué."
+ },
+ "comfee-mddf-16den7-wf": {
+  "nom": "Comfee MDDF-16DEN7-WF",
+  "asin": "B07MQ2MFGC",
+  "url_dp": "https://www.amazon.fr/dp/B07MQ2MFGC",
+  "source": "Sources du catalogue : URL amazon.fr/dp/B07MQ2MFGC avec modèle exact MDDF-16DEN7-WF dans le titre",
+  "prix_amazon": null,
+  "prix_site": 282.06,
+  "note": "Prix Amazon.fr non retenu : sources tierces divergentes (122,99 € à 266 € selon site et date) contre 282,06 € affichés ; écart probable à vérifier en direct."
+ },
+ "de-longhi-ddsx220": {
+  "nom": "De'Longhi DDSX220",
+  "asin": "B07NVW14H3",
+  "url_dp": "https://www.amazon.fr/dp/B07NVW14H3",
+  "source": "https://diffuseurhuilesessentielles.net/test-du-deshumidificateur-delonghi-tasciugo-ariadry-20l (ASIN explicite, mise en ligne Amazon.fr 18/02/2019), corroboré manuals.plus",
+  "prix_amazon": null,
+  "prix_site": 319.0,
+  "note": "Pas la variante Wi-Fi DDSX220WF."
+ },
+ "trotec-ttk-53-e": {
+  "nom": "Trotec TTK 53 E",
+  "asin": null,
+  "url_dp": null,
+  "source": "Candidat B08T9HDMCZ vu uniquement sur amazon.de, aucune URL amazon.fr/dp vue",
+  "prix_amazon": null,
+  "prix_site": 144.99,
+  "note": "Introuvable/ambigu sur Amazon.fr : candidat B08T9HDMCZ (amazon.de) possiblement fiche à variantes TTK 54 E. À confirmer en direct sur Amazon.fr avant usage ; sinon garder lien recherche tagué."
+ },
+ "olimpia-splendid-aquaria-s1-16-p": {
+  "nom": "Olimpia Splendid Aquaria S1 16 P",
+  "asin": null,
+  "url_dp": null,
+  "source": null,
+  "prix_amazon": null,
+  "prix_site": 185.81,
+  "note": "Introuvable sur Amazon.fr (nom exact, EAN cherchés) ; vu chez Galaxus et revendeurs. Garder lien recherche tagué."
+ },
+ "medion-dh20-md12048": {
+  "nom": "Medion DH20 MD12048",
+  "asin": "B0DTQ2GWVM",
+  "url_dp": "https://www.amazon.fr/dp/B0DTQ2GWVM",
+  "source": "https://maizon.fr/meilleur-deshumidificateur (lien Voir le prix du MEDION DH20 MD 12048 vers amazon.fr/dp/B0DTQ2GWVM)",
+  "prix_amazon": null,
+  "prix_site": null,
+  "note": "Preuve par lien affilié associé au modèle exact, pas de corroboration indépendante. Prix site non vérifié."
+ },
+ "trotec-ttk-66-e": {
+  "nom": "Trotec TTK 66 E",
+  "asin": "B06Y5PTJFN",
+  "url_dp": "https://www.amazon.fr/dp/B06Y5PTJFN",
+  "source": "https://www.booksmag.fr/guides/meilleur-deshumidificateur-2026-guide-d-achat-et-comparatif (lien Voir le prix TTK 66 E vers amazon.fr/dp/B06Y5PTJFN)",
+  "prix_amazon": null,
+  "prix_site": 174.99,
+  "note": "Fourchette 180–250 € d’après Amazon.fr au 11/11/2026, pas un prix exact : non retenu."
+ },
+ "wood-s-mdk11": {
+  "nom": "Wood's MDK11",
+  "asin": null,
+  "url_dp": null,
+  "source": null,
+  "prix_amazon": null,
+  "prix_site": 169,
+  "note": "Introuvable sur Amazon.fr (nom exact, EAN cherchés) ; vu chez Galaxus et revendeurs spécialisés. Garder lien recherche tagué."
+ },
+ "inventor-eva-ii-pro-20l": {
+  "nom": "Inventor Eva II Pro 20L",
+  "asin": "B07XGM6NFH",
+  "url_dp": "https://www.amazon.fr/dp/B07XGM6NFH",
+  "source": "https://lequelprendre.fr/meilleur/meilleur-deshumidificateur-chambre.html (lien Voir sur Amazon vers amazon.fr/dp/B07XGM6NFH), corroboré amazon.it même ASIN",
+  "prix_amazon": null,
+  "prix_site": null,
+  "note": "Prix indicatif env. 229 € au 06/12/2026, approximatif : non retenu. Prix site non vérifié."
+ },
+ "midea-cube-20": {
+  "nom": "Midea Cube 20",
+  "asin": "B098LPC6RW",
+  "url_dp": "https://www.amazon.fr/dp/B098LPC6RW",
+  "source": "https://home-domotique.com/test-du-deshumidificateur-connecte-midea-cube-efficacite-et-innovation (fiche Amazon.fr reprise : Midea Cube 20, ASIN B098LPC6RW, mise en ligne Amazon.fr 03/07/2021)",
+  "prix_amazon": null,
+  "prix_site": null,
+  "note": "Ambiguïté variante surface : source incohérente 40 m² vs 80 m² pour le 20L ; vérifier la fiche avant publication. Prix site non vérifié."
+ },
+ "trotec-ttk-71-e": {
+  "nom": "Trotec TTK 71 E",
+  "asin": null,
+  "url_dp": null,
+  "source": "Candidats contradictoires B07TTP56GP (manuals.plus) et B00GZIOQYC (netzshopping), aucun vu dans une URL amazon.fr/dp",
+  "prix_amazon": null,
+  "prix_site": 319.81,
+  "note": "Introuvable/ambigu sur Amazon.fr : deux identifiants contradictoires, aucun prouvé Amazon.fr. Garder lien recherche tagué."
+ },
+ "rowenta-intense-dry-compact-dh4236f0": {
+  "nom": "Rowenta Intense Dry Compact DH4236F0",
+  "asin": "B084BGY8YQ",
+  "url_dp": "https://www.amazon.fr/dp/B084BGY8YQ",
+  "source": "https://diffuseurhuilesessentielles.net/test-du-deshumidificateur-rowenta-intense-dry-compact-dh4236 (fiche Amazon.fr reprise : modèle DH4236F0, ASIN, mise en ligne Amazon.fr 22/02/2020)",
+  "prix_amazon": null,
+  "prix_site": 319.9,
+  "note": "Modèle exact, aucune ambiguïté."
+ },
+ "goodhome-toltec-12l": {
+  "nom": "GoodHome Toltec 12L",
+  "asin": null,
+  "url_dp": null,
+  "source": null,
+  "prix_amazon": null,
+  "prix_site": 129.9,
+  "note": "Introuvable sur Amazon.fr : marque propre Castorama, uniquement Castorama et occasion. Garder lien recherche tagué."
+ },
+ "blyss-wdh-316db": {
+  "nom": "Blyss WDH-316DB",
+  "asin": null,
+  "url_dp": null,
+  "source": null,
+  "prix_amazon": null,
+  "prix_site": 179.9,
+  "note": "Introuvable sur Amazon.fr : marque Kingfisher Castorama/B&Q, aucune fiche Amazon.fr. Garder lien recherche tagué."
+ },
+ "castorama-d002a-10l": {
+  "nom": "Castorama D002A 10L",
+  "asin": null,
+  "url_dp": null,
+  "source": null,
+  "prix_amazon": null,
+  "prix_site": 119.9,
+  "note": "Introuvable sur Amazon.fr : modèle Equation marque Adeo, uniquement enseignes bricolage. Garder lien recherche tagué."
+ }
+}
