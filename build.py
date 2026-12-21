@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, os, html, urllib.parse, shutil
+import json, os, html, urllib.parse, shutil, re
 SITE=os.path.dirname(os.path.abspath(__file__)); BASE='https://deshumidificateurappart.com'
 P={p['slug']:p for p in json.load(open(f'{SITE}/catalogue.json'))}
 ALL=sorted(P.values(),key=lambda p:-p['total'])
@@ -11,35 +11,64 @@ def capfmt(v):
     r=round(v); return str(r) if abs(v-r)<0.25 else f'{v:g}'
 def eur(v): return f"{v:,.2f} €".replace(',',' ').replace('.',',').replace(' 00','') if v else 'Prix non vérifié'
 def esc(s): return html.escape(str(s))
-def search_url(p): return 'https://www.amazon.fr/s?k='+urllib.parse.quote_plus(p['nom']+' déshumidificateur')
+AMAZON_TAG='deshumidificateurappart-21'
+def search_url(p): return 'https://www.amazon.fr/s?k='+urllib.parse.quote_plus(p['nom']+' déshumidificateur')+'&tag='+AMAZON_TAG
 def price_link(p,txt='Voir le prix ›'):
-    return f'<a class="price" href="{search_url(p)}" rel="sponsored nofollow" target="_blank">{txt}</a>'
-def img(p,cls=''): return f'<img src="/assets/{p["slug"]}.svg" alt="Illustration du déshumidificateur {esc(p["nom"])}" width="600" height="600" loading="lazy">'
+    return f'<a class="price" href="{search_url(p)}" rel="sponsored nofollow" target="_blank">{txt} <span class="amz" aria-label="chez Amazon">amazon</span></a>'
+def img(p,cls=''):
+    if os.path.exists(f"{SITE}/assets/{p['slug']}.jpg"):
+        return f'<img src="/assets/{p["slug"]}.svg" alt="Photo du déshumidificateur {esc(p["nom"])}" width="800" height="800" loading="lazy">'
+    return f'<img src="/assets/{p["slug"]}.svg" alt="Illustration du déshumidificateur {esc(p["nom"])}" width="600" height="600" loading="lazy">'
 CRIT=[('capacite','Capacité réaliste',25),('bruit','Bruit',15),('consommation','Consommation',12),('reservoir','Réservoir / drainage',12),('reglages','Réglages',10),('encombrement','Encombrement',8),('securite','Sécurité salle de bain',8),('garantie','Garantie / entretien',5),('rapport','Rapport qualité-prix',5)]
 def verdict(items):
     cards=''
     for tag,p in items:
         cards+=f'<div class="vcard"><div class="tag">{esc(tag)}</div>{img(p)}<div class="name">{esc(p["nom"])}</div><div class="sp"><b>{p["total"]}/100</b> · {eur(p["prix"])}</div>{price_link(p)}</div>'
     return f'<section class="verdict" id="verdict"><h2>Le verdict en 20 secondes</h2><div class="vgrid">{cards}</div></section>'
+def frnum(v): return f'{v:g}'.replace('.',',')
+def short_bullet(x):
+    # Puces de carte courtes et homogènes : une idée, le chiffre utile, rien d'inventé.
+    exact={
+     "Capacité aussi publiée à 20 °C / 60 % HR, conditions proches d'un logement":"Capacité publiée à 20 °C / 60 % HR",
+     "Consommation contenue : 136 W à 20 °C / 60 % HR ; 182 W à 30 °C / 80 % HR ; 155 W annoncés en consommation électrique sur la fiche":"Consommation contenue : 136 à 182 W",
+     "Consommation contenue : 151 W à 20 °C / 60 % HR ; 198 W à 30 °C / 80 % HR":"Consommation contenue : 151 à 198 W",
+     "Consommation contenue : Environ 200 W (0,2 kWh par heure à puissance nominale, fabricant)":"Consommation contenue : environ 200 W",
+     "Consommation contenue : 180 W à 30 °C / 80 % HR":"Consommation contenue : 180 W",
+     "Consommation élevée : 426 W (Galaxus) à 436 W (Fnac) selon revendeurs ; non publiée sur la page fabricant FR consultée":"Consommation élevée : 426 à 436 W",
+     "Garantie fabricant de 5 ans incluse":"Garantie fabricant 5 ans",
+     "Indice de protection contre l'eau non publié : prudence en salle de bain":"Indice IP non publié : prudence salle de bain",
+     "Conditions de mesure de la capacité non publiées":"Conditions de capacité non publiées",
+     "Capacité annoncée de 20 L/j pour les pièces les plus humides":"20 L/j pour pièces très humides",
+     "Mode ou fonction séchage du linge":"Mode séchage du linge",
+     "Prix élevé face aux modèles de capacité proche":"Prix élevé pour sa capacité",
+     "Garantie non publiée sur la fiche relevée":"Garantie non publiée",
+     "Encombrant et lourd : 15.2 kg":"Encombrant et lourd : 15,2 kg",
+    }
+    if x in exact: return exact[x]
+    x=re.sub(r"Bruit annoncé dès ([0-9,]+) dB, parmi les plus bas du comparatif",r"Bruit dès \1 dB, parmi les plus bas",x)
+    x=re.sub(r"Bruit annoncé de ([0-9,]+) dB, élevé pour une chambre",r"Bruit \1 dB, élevé pour une chambre",x)
+    x=re.sub(r"Petit réservoir de ([0-9.]+) L, à vider souvent sans drainage",lambda m:"Petit réservoir "+m.group(1).replace('.',',')+" L, vidages fréquents",x)
+    x=re.sub(r"Grand réservoir de ([0-9.]+) L, vidages espacés",lambda m:"Grand réservoir "+m.group(1).replace('.',',')+" L, vidages espacés",x)
+    return x
 def card(rank,label,p):
     bars=''
-    for k,name,mx in CRIT:
-        v=p['scores'][k]; bars+=f'<div class="bar"><span>{name}</span><span class="track"><span class="fill" style="display:block;width:{round(v/mx*100)}%"></span></span><span class="src">{v}/{mx}</span></div>'
-    pros=''.join(f'<li>{esc(x)}</li>' for x in p['avantages']) or '<li>—</li>'
-    cons=''.join(f'<li>{esc(x)}</li>' for x in p['inconvenients']) or '<li>—</li>'
-    rqp=f"{p['prix']/p['total']:.2f} € par point de score".replace('.',',') if p['prix'] else 'prix non vérifié'
+    for k,name,mx in [c for c in CRIT if c[0] not in ('capacite','reglages','securite')]:
+        v=p['scores'][k]; bars+=f'<div class="bar"><span>{name}</span><span class="track"><span class="fill" style="display:block;width:{round(v/mx*100)}%"></span></span></div>'
+    pros=''.join(f'<li>{esc(short_bullet(x))}</li>' for x in p['avantages'][:3]) or '<li>—</li>'
+    cons=''.join(f'<li>{esc(short_bullet(x))}</li>' for x in p['inconvenients'][:2]) or '<li>—</li>'
+    spec1=f"{capfmt(p['capacite'])} L/j annoncés"+(f" · dès {frnum(p['bruit_min'])} dB" if p.get('bruit_min') else '')
+    spec2=' · '.join(x for x in [f"Réservoir {frnum(p['reservoir'])} L" if p.get('reservoir') else '', f"{frnum(p['poids'])} kg" if p.get('poids') else ''] if x)
     return f'''<article class="card"><p class="rank">#{rank} {esc(label)}</p><div class="card-head">{img(p)}<div style="min-width:0;flex:1"><div class="ttl">{esc(p['nom'])}</div>
-<div class="score"><b>{p['total']}/100</b> {p['lettre']} · scores calculés sur fiches fabricants</div>
+<div class="score"><b>{p['total']}/100</b></div>
 <div class="bigprice">{eur(p['prix'])}{price_link(p)}</div>
-<p class="spec">{capfmt(p['capacite'])} L/j annoncés · {esc(p['bruit'])}<br>Réservoir {p['reservoir']:g} L · {esc(p['conso'])} · {p['poids']:g} kg</p></div></div>
+<p class="spec">{spec1}<br>{spec2}</p></div></div>
 <div class="bars">{bars}</div>
-<div class="proscons"><div class="pros"><h4>Avantages</h4><ul>{pros}</ul></div><div class="cons"><h4>Inconvénients</h4><ul>{cons}</ul></div></div>
-<p class="rqp"><b>Rapport qualité-prix :</b> {rqp}. Capacité annoncée : {esc(p['conditions'])}. Chez toi, à température de logement, attends-toi à moins que le gros chiffre de la boîte.</p></article>'''
-def cards(items): return ''.join(card(i+1,label,p) for i,(label,p) in enumerate(items))
+<div class="proscons"><div class="pros"><h4>Avantages</h4><ul>{pros}</ul></div><div class="cons"><h4>Inconvénients</h4><ul>{cons}</ul></div></div></article>'''
+def cards(items): return '<div class="cards-grid">'+''.join(card(i+1,label,p) for i,(label,p) in enumerate(items))+'</div>'
 def table(items):
     rows=''
     for p in items:
-        rows+=f'<tr><td>{img(p)}</td><td><b>{esc(p["nom"])}</b><br>{p["total"]}/100 {p["lettre"]}</td><td>{capfmt(p["capacite"])} L/j<br><small>{esc(p["conditions"])}</small></td><td>{esc(p["bruit"])}</td><td>{esc(p["conso"])}</td><td>{p["reservoir"]:g} L</td><td class="pr">{eur(p["prix"])}<br>{price_link(p)}</td></tr>'
+        rows+=f'<tr><td>{img(p)}</td><td><b>{esc(p["nom"])}</b><br>{p["total"]}/100</td><td>{capfmt(p["capacite"])} L/j<br><small>{esc(p["conditions"])}</small></td><td>{esc(p["bruit"])}</td><td>{esc(p["conso"])}</td><td>{p["reservoir"]:g} L</td><td class="pr">{eur(p["prix"])}<br>{price_link(p)}</td></tr>'
     return f'<div class="tblwrap"><table class="cmp"><thead><tr><th>Photo</th><th>Modèle</th><th>Capacité annoncée</th><th>Bruit</th><th>Consommation</th><th>Réservoir</th><th>Prix</th></tr></thead><tbody>{rows}</tbody></table></div>'
 def others(items):
     out='<h2>Autres modèles étudiés</h2>'
@@ -111,7 +140,7 @@ def render(pg):
 <main class="wrap">{crumb}<h1>{esc(pg['h1'])}</h1>{byline}{body}{faq_html}{nxt}</main>
 <footer><nav><a href="/a-propos/">À propos</a><a href="/methode/">Ma méthode</a><a href="/contact/">Contact</a><a href="/mentions-legales/">Mentions légales</a></nav>
 <p>Déshumidificateur Appart — je compare les fiches fabricants, je ne prétends pas avoir tout testé chez moi.</p>
-<p class="affil">Ce site a vocation à participer à des programmes d'affiliation : si tu achètes via un lien « Voir le prix », je peux toucher une commission, sans surcoût pour toi. Les prix affichés sont ceux relevés chez les marchands ; ils peuvent changer.</p></footer>
+<p class="affil">En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Si tu achètes via un lien « Voir le prix », je peux toucher une commission, sans surcoût pour toi. Les prix affichés sont ceux relevés chez les marchands ; ils peuvent changer.</p></footer>
 {cta}<script>addEventListener('scroll',()=>{{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'}})</script>
 </body></html>'''
 
@@ -123,18 +152,30 @@ DEXD=byname('DEXD214F'); GOOD=byname('GoodHome'); BLYSS=byname('Blyss'); D002=by
 OLIMPIA=byname('Aquaria'); TTK71=byname('TTK 71'); ROWOLD=byname('DH4236')
 PRICED=[p for p in ALL if p['prix']]
 def why(titre,texte): return f'<section class="why"><h2>{titre}</h2><p>{texte}</p></section>'
+def criteres():
+    items=''.join(f'<li><span>{name}</span><b>{mx} pts</b></li>' for k,name,mx in CRIT)
+    return f'''<section class="criteres"><h2>Mes critères</h2>
+<p>Neuf critères, pondérations affichées. Une donnée non publiée fait perdre des points, elle n'est jamais inventée. Le détail du barème est sur ma <a href="/methode/">page méthode</a>.</p>
+<ul class="crit-list">{items}</ul>
+<p>Le gros chiffre sur la boîte — 12, 16, 20 litres par jour — est presque toujours mesuré à 30 °C et 80 % d'humidité, des conditions bien plus favorables que ton studio chauffé à 20 °C. Je l'affiche donc toujours avec ses conditions, et je donne un avantage aux fabricants qui publient aussi la capacité à 20 °C / 60 % HR, comme Meaco. Ensuite viennent le bruit annoncé, la consommation en watts, la taille du réservoir, le drainage, les réglages et la garantie.</p>
+</section>'''
 PAGES=[]
 PAGES.append(dict(path='/',crumb='Accueil',
  title='Déshumidificateur studio et salle de bain | Appart',
  meta='Je compare les déshumidificateurs adaptés aux studios et salles de bain : capacité réelle, bruit, consommation et prix, scores sur fiches fabricants.',
  h1='Déshumidificateur pour petit appart',
  verdict=[('#1 Studio équilibré',ONE12),('#2 Chambre silencieuse',TWO12),('#3 Salle de bain prudente',TTK53),('#4 Linge et grande pièce',ONE20)],
+ cards=[('Studio équilibré',ONE12),('Chambre silencieuse',TWO12),('Salle de bain prudente',TTK53),('Linge et grande pièce',ONE20)],
  products=[ONE12,TWO12,TTK53,ONE20],
  body=f'''<div class="hero"><p class="sub">pour un air sec, sans machine démesurée.</p>
 <p class="author-quote"><b>Mathieu l'auteur</b> <i>« J'ai toujours été fasciné par la science et les mécanismes physiques. Pendant longtemps, j'ai moi aussi galéré avec l'humidité dans mon appartement, fatigué de me réveiller face à des fenêtres couvertes de buée. Je me suis donc plongé dans la science de l'hygrométrie et de l'air intérieur. J'ai compris à quel point un air sec pouvait tout changer. Aujourd'hui, je partage cette passion et mes recherches pour aider tous ceux qui, comme moi, cherchent à retrouver un logement plus sain. »</i></p>
 <img class="hero-img" src="/assets/hero-appart.svg" alt="Illustration d'un déshumidificateur dans un petit appartement lumineux" width="1200" height="760">
 <div class="badges"><span><b>{len(ALL)} modèles</b> étudiés</span><span><b>9 critères</b> notés</span><span><b>0</b> faux avis</span><span>Capacité <b>avec conditions</b> de mesure</span></div></div>
 {{VERDICT}}
+{why("D'abord, pourquoi un déshumidificateur ?","Parce qu'aérer ne suffit pas toujours : en hiver, ouvrir 10 minutes fait chuter la température sans toujours faire baisser l'humidité durablement, surtout si tu sèches du linge dedans. Mais l'inverse est vrai aussi : si ta VMC est bouchée ou si l'eau entre par le mur, aucune machine ne réglera le problème. Je commence donc toujours par le diagnostic, puis seulement par les modèles.")}
+{criteres()}
+<h2>Les quatre choix que je recommande</h2>
+{{CARDS}}
 <h2>Choisis selon ta pièce</h2>
 <div class="profiles">
 <a href="/deshumidificateur/studio/"><b>Studio</b><span>Dormir, vivre et sécher le linge dans une seule pièce : bruit et encombrement d'abord.</span></a>
@@ -142,9 +183,6 @@ PAGES.append(dict(path='/',crumb='Accueil',
 <a href="/deshumidificateur/chambre-silencieux/"><b>Chambre silencieuse</b><span>Les modèles annoncés dès 32 à 38 dB, et ce que ces chiffres valent vraiment.</span></a>
 <a href="/deshumidificateur/sechage-linge/"><b>Séchage du linge</b><span>Mode linge, capacité et consommation par session, sans humidifier tout le studio.</span></a>
 </div>
-{why("D'abord, pourquoi un déshumidificateur ?","Parce qu'aérer ne suffit pas toujours : en hiver, ouvrir 10 minutes fait chuter la température sans toujours faire baisser l'humidité durablement, surtout si tu sèches du linge dedans. Mais l'inverse est vrai aussi : si ta VMC est bouchée ou si l'eau entre par le mur, aucune machine ne réglera le problème. Je commence donc toujours par le diagnostic, puis seulement par les modèles.")}
-<h2>Ce que je regarde avant le prix</h2>
-<p>Le gros chiffre sur la boîte — 12, 16, 20 litres par jour — est presque toujours mesuré à 30 °C et 80 % d'humidité, des conditions bien plus favorables que ton studio chauffé à 20 °C. Je l'affiche donc toujours avec ses conditions, et je donne un avantage aux fabricants qui publient aussi la capacité à 20 °C / 60 % HR, comme Meaco. Ensuite viennent le bruit annoncé, la consommation en watts, la taille du réservoir, le drainage, les réglages et la garantie.</p>
 <p>Mon comparatif complet classe {len(ALL)} modèles étudiés, avec un tableau fonction par fonction et les inconvénients réels de chacun. Si tu ne sais pas quelle capacité viser, mon calculateur te donne une fourchette honnête selon ta pièce, sans fausse précision.</p>
 <div class="chips"><a href="/deshumidificateur/">Comparatif complet</a><a href="/outils/calculateur-deshumidificateur/">Calculateur</a><a href="/humidite/condensation/">Condensation : diagnostic</a><a href="/alternatives/absorbeur-vmc-aeration/">Absorbeur, VMC ou machine ?</a><a href="/methode/">Ma méthode de notation</a></div>''',
  faq=[("Quel déshumidificateur pour un studio de 25 m² ?","Un modèle annoncé à 12 L/jour suffit dans la plupart des cas, à condition que le bruit reste bas pour dormir dans la même pièce. Mon choix équilibré est le MeacoDry Arete One 12L, parce que sa capacité est aussi publiée à 20 °C / 60 % HR."),
@@ -555,7 +593,7 @@ guide('/a-propos/','À propos','À propos de Déshumidificateur Appart',
 <p>Je n'invente ni test, ni avis, ni mesure. Quand une donnée n'est pas publiée — bruit, indice de protection, garantie — je l'écris et le modèle perd des points. C'est moins vendeur qu'un classement de « tests maison », mais c'est vérifiable, et c'est comme ça que je veux construire ce site.</p>
 <p>Ma grille de notation complète est sur la <a href="/methode/">page méthode</a>. Pour une erreur repérée ou une question, la <a href="/contact/">page contact</a> est là.</p>''',
  [("Es-tu un professionnel du bâtiment ?","Non, et je ne le prétends pas. Pour une fuite, une infiltration ou des moisissures étendues, je te renvoie vers un professionnel."),
-  ("Comment gagnes-tu ta vie avec ce site ?","Le site a vocation à participer à des programmes d'affiliation : une commission possible si tu achètes via un lien, sans surcoût pour toi. C'est écrit en pied de page.")],
+  ("Comment gagnes-tu ta vie avec ce site ?","Le site participe au programme Amazon Partenaires : une commission possible si tu achètes via un lien, sans surcoût pour toi. C'est écrit en pied de page.")],
  [('Méthode','La grille sur 100','/methode/'),('Comparatif','Les modèles notés','/deshumidificateur/'),('Contact','M\'écrire','/contact/')])
 
 guide('/contact/','Contact','Contact — Déshumidificateur Appart',
@@ -575,7 +613,7 @@ guide('/mentions-legales/','Mentions légales','Mentions légales — Déshumidi
 <h2>Hébergement</h2>
 <p>Site statique hébergé chez Cloudflare, Inc. Domaine : deshumidificateurappart.com.</p>
 <h2>Affiliation</h2>
-<p>Ce site a vocation à participer à des programmes d'affiliation. Certains liens « Voir le prix » peuvent générer une commission si tu achètes, sans surcoût pour toi. Les prix affichés sont ceux relevés chez les marchands au moment de la rédaction ; ils peuvent changer sans préavis, seul le prix affiché chez le marchand fait foi.</p>
+<p>Ce site participe au programme Amazon Partenaires. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Certains liens « Voir le prix » peuvent générer une commission si tu achètes, sans surcoût pour toi. Les prix affichés sont ceux relevés chez les marchands au moment de la rédaction ; ils peuvent changer sans préavis, seul le prix affiché chez le marchand fait foi.</p>
 <h2>Contenus</h2>
 <p>Les scores sont calculés à partir des fiches et notices fabricants selon la grille publiée sur la page méthode. Ils ne constituent ni un test en laboratoire, ni une garantie de performance dans ton logement. Les illustrations de produits sont des visuels génériques créés pour le site, pas des photos des fabricants.</p>
 <h2>Données personnelles</h2>

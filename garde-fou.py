@@ -20,13 +20,13 @@ for path,h in pages:
     else: metas[m.group(1)]=path
     if len(re.findall(r'<h1[ >]',h))!=1: problems.append(f'{path} H1 != 1')
     if f'<link rel="canonical" href="{BASE}{path}">' not in h: problems.append(f'{path} canonical incorrect')
-    if 'affiliation' not in h.split('<footer>')[-1]: problems.append(f'{path} mention affiliation absente du pied de page')
+    if 'Partenaire Amazon' not in h.split('<footer>')[-1]: problems.append(f'{path} mention Partenaire Amazon absente du pied de page')
     for bad in ['prix indicatif','élimine les moisissures','guérit','air pur garanti','testé chez moi pendant']:
         if bad in h.lower() and 'aucun' not in h.lower().split(bad)[0][-40:]: problems.append(f'{path} formulation interdite: {bad}')
     for a in re.findall(r'<a [^>]*href="(https://www\.amazon\.fr[^"]*)"[^>]*>',h):
         tag=re.search(r'<a [^>]*href="'+re.escape(a)+r'"[^>]*>',h).group()
         if 'rel="sponsored nofollow"' not in tag: problems.append(f'{path} lien prix sans sponsored: {a}')
-        if 'tag=' in a: problems.append(f'{path} tag affiliation présent: {a}')
+        if 'amazon.fr' in a and 'tag=deshumidificateurappart-21' not in a: problems.append(f'{path} lien Amazon sans tag: {a}')
     for ld in re.findall(r'application/ld\+json">(.*?)</script>',h):
         try:
             d=json.loads(ld)
