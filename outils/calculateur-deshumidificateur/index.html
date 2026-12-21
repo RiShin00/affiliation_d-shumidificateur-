@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur déshumidificateur : quelle capacité ?</title><meta name="description" content="Aide au choix : surface, pièce, usage et drainage donnent une fourchette de capacité honnête, hypothèses affichées.">
+<link rel="canonical" href="https://deshumidificateurappart.com/outils/calculateur-deshumidificateur/"><meta property="og:title" content="Calculateur déshumidificateur : quelle capacité ?"><meta property="og:description" content="Aide au choix : surface, pièce, usage et drainage donnent une fourchette de capacité honnête, hypothèses affichées.">
+<meta property="og:url" content="https://deshumidificateurappart.com/outils/calculateur-deshumidificateur/"><meta property="og:type" content="website"><meta property="og:image" content="https://deshumidificateurappart.com/assets/hero-appart.svg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculateur déshumidificateur : quelle capacité ?", "url": "https://deshumidificateurappart.com/outils/calculateur-deshumidificateur/", "inLanguage": "fr-FR", "author": {"@type": "Person", "name": "Mathieu"}, "publisher": {"@type": "Organization", "name": "Déshumidificateur Appart", "url": "https://deshumidificateurappart.com"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Le calculateur donne-t-il un modèle précis ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, une fourchette et des critères, puis je te renvoie vers la sélection de ta pièce. Un modèle unique serait de la fausse précision."}}, {"@type": "Question", "name": "Et si ma pièce est froide ?", "acceptedAnswer": {"@type": "Answer", "text": "En dessous de 12 °C durablement, le dessiccant garde son efficacité là où le compresseur s'essouffle. Le calculateur te le signale."}}, {"@type": "Question", "name": "Faut-il mesurer l'humidité avant ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est mieux : un relevé durablement au-dessus de 60 % confirme le besoin. Ma page taux d'humidité idéal explique comment mesurer."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://deshumidificateurappart.com/"}, {"@type": "ListItem", "position": 2, "name": "Outils", "item": "https://deshumidificateurappart.com/outils/"}, {"@type": "ListItem", "position": 3, "name": "Calculateur", "item": "https://deshumidificateurappart.com/outils/calculateur-deshumidificateur/"}]}</script>
+</head><body><div class="progress" id="prog"></div>
+<header class="top"><div class="top-in"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="5" width="24" height="38" rx="8" fill="#fff" stroke="#c24e12" stroke-width="3"/><path d="M24 15 q7 9 0 15 q-7 -6 0 -15" fill="#c24e12"/><line x1="17" y1="36" x2="31" y2="36" stroke="#3f7a52" stroke-width="3" stroke-linecap="round"/></svg>Déshumidificateur <em>Appart</em></a><nav class="main" aria-label="Navigation principale"><a href="/deshumidificateur/">Comparatif</a><a href="/deshumidificateur/studio/">Studio</a><a href="/deshumidificateur/salle-de-bain-sans-fenetre/">Salle de bain</a><a href="/deshumidificateur/chambre-silencieux/">Chambre</a><a href="/deshumidificateur/sechage-linge/">Linge</a><a href="/guides/capacite-litres-par-jour/">Guides</a><a href="/outils/calculateur-deshumidificateur/" class=on>Calculateur</a></nav></div></header>
+<main class="wrap"><nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › Outils › Calculateur</nav><h1>Calculateur : quelle capacité pour ta pièce ?</h1><p class="lede">Réponds à quatre questions, je te donne une fourchette de capacité et les critères à exiger. Pas de fausse précision : les hypothèses sont affichées sous le résultat.</p>
+<div class="calc">
+<label for="piece">La pièce</label>
+<select id="piece"><option value="studio">Studio</option><option value="sdb">Salle de bain sans fenêtre</option><option value="chambre">Chambre</option><option value="linge">Séchage du linge</option><option value="cave">Cave ou pièce froide</option></select>
+<label for="surface">Surface approximative (m²)</label>
+<input id="surface" type="number" min="4" max="120" value="25">
+<label for="temp">Température habituelle</label>
+<select id="temp"><option value="chaud">Chauffée, 19 °C et plus</option><option value="frais">Fraîche, 12 à 18 °C</option><option value="froid">Froide, moins de 12 °C</option></select>
+<label for="drain">Drainage possible ?</label>
+<select id="drain"><option value="non">Non, réservoir seulement</option><option value="oui">Oui, évacuation accessible</option></select>
+<label for="bruit">Sensibilité au bruit</label>
+<select id="bruit"><option value="nuit">Je dors dans la pièce</option><option value="jour">Usage de journée surtout</option></select>
+<button type="button" id="go">Voir ma fourchette</button>
+<div class="out" id="out" role="status"></div>
+</div>
+<h2>Comment je calcule</h2>
+<p>Je pars de la surface et de l'usage, pas d'une formule magique. Un studio de 20 à 30 m² chauffé vise 12 L/jour annoncés ; le linge régulier pousse vers 16 à 20 ; une pièce froide durablement change de technologie. La capacité annoncée étant mesurée dans des conditions chaudes et humides, je recommande une marge plutôt qu'un modèle au plus juste.</p>
+<p>Si ton problème ressemble à une fuite, une infiltration ou des moisissures étendues, le calculateur te le dira : ce n'est pas un achat, c'est un diagnostic. Voir ma page <a href="/humidite/moisissures/">moisissures</a>.</p>
+<script>
+document.getElementById('go').addEventListener('click',function(){
+ var piece=document.getElementById('piece').value,s=+document.getElementById('surface').value||25,
+ temp=document.getElementById('temp').value,drain=document.getElementById('drain').value,bruit=document.getElementById('bruit').value;
+ var cap,tech='compresseur',lien='/deshumidificateur/',nom='le comparatif complet';
+ if(piece==='sdb'){cap='12 à 14 L/jour annoncés';lien='/deshumidificateur/salle-de-bain-sans-fenetre/';nom='la sélection salle de bain';}
+ else if(piece==='linge'){cap=s>30?'20 L/jour annoncés':'16 à 20 L/jour annoncés';lien='/deshumidificateur/sechage-linge/';nom='la sélection linge';}
+ else if(piece==='chambre'){cap='10 à 12 L/jour annoncés';lien='/deshumidificateur/chambre-silencieux/';nom='la sélection chambre silencieuse';}
+ else if(piece==='cave'){cap='selon le volume, technologie d\'abord';lien='/guides/compresseur-dessiccant-peltier/';nom='le guide des technologies';}
+ else{cap=s<=20?'10 à 12 L/jour annoncés':(s<=35?'12 L/jour annoncés':'16 à 20 L/jour annoncés');lien='/deshumidificateur/studio/';nom='la sélection studio';}
+ if(temp==='froid')tech='dessiccant plutôt que compresseur, la pièce est trop froide pour un compresseur efficace';
+ else if(temp==='frais')tech='compresseur, en vérifiant sa plage de température publiée';
+ var extra=drain==='oui'?'Avec drainage accessible, exige le drainage continu et vérifie si le tuyau est inclus.':'Sans drainage, vise un réservoir d\'au moins 2,5 L avec arrêt automatique.';
+ if(bruit==='nuit')extra+=' Tu dors dans la pièce : bruit annoncé de 38 dB maximum en vitesse basse, mode nuit si possible.';
+ var out=document.getElementById('out');out.style.display='block';
+ out.innerHTML='<p><b>Ta fourchette : '+cap+'</b>, en '+tech+'.</p><p>'+extra+'</p><p>Hypothèses : pièce chauffée normalement sauf indication contraire, capacité annoncée mesurée en conditions chaudes et humides, marge incluse. Suite logique : <a href="'+lien+'">'+nom+'</a>.</p>';
+});
+</script><section class="faq" id="faq"><h2>Questions fréquentes</h2><details><summary>Le calculateur donne-t-il un modèle précis ?</summary><p>Non, une fourchette et des critères, puis je te renvoie vers la sélection de ta pièce. Un modèle unique serait de la fausse précision.</p></details><details><summary>Et si ma pièce est froide ?</summary><p>En dessous de 12 °C durablement, le dessiccant garde son efficacité là où le compresseur s'essouffle. Le calculateur te le signale.</p></details><details><summary>Faut-il mesurer l&#x27;humidité avant ?</summary><p>C'est mieux : un relevé durablement au-dessus de 60 % confirme le besoin. Ma page taux d'humidité idéal explique comment mesurer.</p></details></section><h2>À lire ensuite</h2><div class="next"><a href="/guides/capacite-litres-par-jour/">Capacité litres/jour<span>Comprendre le chiffre</span></a><a href="/deshumidificateur/">Comparatif<span>Les modèles notés</span></a><a href="/humidite/taux-humidite-ideal/">Taux d&#x27;humidité<span>Mesurer d&#x27;abord</span></a></div></main>
+<footer><nav><a href="/a-propos/">À propos</a><a href="/methode/">Ma méthode</a><a href="/contact/">Contact</a><a href="/mentions-legales/">Mentions légales</a></nav>
+<p>Déshumidificateur Appart — je compare les fiches fabricants, je ne prétends pas avoir tout testé chez moi.</p>
+<p class="affil">Ce site a vocation à participer à des programmes d'affiliation : si tu achètes via un lien « Voir le prix », je peux toucher une commission, sans surcoût pour toi. Les prix affichés sont ceux relevés chez les marchands ; ils peuvent changer.</p></footer>
+<script>addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'})</script>
+</body></html>
