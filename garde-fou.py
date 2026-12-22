@@ -37,6 +37,9 @@ for path,h in pages:
                 for it in d['itemListElement']:
                     if 'image' not in it['item']: problems.append(f'{path} produit JSON-LD sans image')
                     if 'description' not in it['item']: problems.append(f'{path} produit JSON-LD sans description')
+                    if 'brand' not in it['item']: problems.append(f'{path} produit JSON-LD sans marque')
+                    for bad in ('aggregateRating','review','availability','shippingDetails','hasMerchantReturnPolicy'):
+                        if bad in json.dumps(it['item']): problems.append(f'{path} donnée JSON-LD inventée interdite: {bad}')
             if d.get('@type')=='FAQPage':
                 for q in d['mainEntity']:
                     if q['name'] in faqs: problems.append(f'{path} FAQ dupliquée: {q["name"]}')
@@ -50,6 +53,14 @@ for path,ls in links_from.items():
         if l not in paths: problems.append(f'{path} lien mort: {l}')
 for p in paths:
     if p!='/' and not any(p in ls for q,ls in links_from.items() if q!=p): problems.append(f'{p} page orpheline')
+llms=open(f'{SITE}/llms.txt').read()
+for p in paths:
+    if f'{BASE}{p}' not in llms: problems.append(f'llms.txt sans {p}')
+for path,h in pages:
+    if path!='/mentions-legales/' and '"FAQPage"' not in h: problems.append(f'{path} FAQPage JSON-LD absent')
+    for og in ('og:title','og:description','og:url','og:image'):
+        if f'property="{og}"' not in h: problems.append(f'{path} {og} absent')
+    if 'class="crumb"' not in h and path!='/': problems.append(f'{path} fil d\'Ariane absent')
 sm=open(f'{SITE}/sitemap.xml').read()
 for p in paths:
     if f'<loc>{BASE}{p}</loc>' not in sm: problems.append(f'sitemap sans {p}')

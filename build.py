@@ -188,9 +188,11 @@ PAGES.append(dict(path='/',crumb='Accueil',
 <h2>Choisis selon ta pièce</h2>
 <div class="profiles">
 <a href="/deshumidificateur/studio/"><b>Studio</b><span>Dormir, vivre et sécher le linge dans une seule pièce : bruit et encombrement d'abord.</span></a>
+<a href="/deshumidificateur/petit-appartement/"><b>Petit appartement</b><span>Deux pièces, une seule machine : circulation d'air et porte ouverte ou fermée.</span></a>
 <a href="/deshumidificateur/salle-de-bain-sans-fenetre/"><b>Salle de bain sans fenêtre</b><span>Sécher après la douche, en sécurité électrique, sans laisser tourner une machine bruyante.</span></a>
 <a href="/deshumidificateur/chambre-silencieux/"><b>Chambre silencieuse</b><span>Les modèles annoncés dès 32 à 38 dB, et ce que ces chiffres valent vraiment.</span></a>
 <a href="/deshumidificateur/sechage-linge/"><b>Séchage du linge</b><span>Mode linge, capacité et consommation par session, sans humidifier tout le studio.</span></a>
+<a href="/deshumidificateur/location/"><b>Location sans travaux</b><span>Solution réversible, sans perçage, qui repart avec toi au déménagement.</span></a>
 </div>
 <p>Mon comparatif complet classe {len(ALL)} modèles étudiés, avec un tableau fonction par fonction et les inconvénients réels de chacun. Si tu ne sais pas quelle capacité viser, mon calculateur te donne une fourchette honnête selon ta pièce, sans fausse précision.</p>
 <div class="chips"><a href="/deshumidificateur/">Comparatif complet</a><a href="/outils/calculateur-deshumidificateur/">Calculateur</a><a href="/humidite/condensation/">Condensation : diagnostic</a><a href="/alternatives/absorbeur-vmc-aeration/">Absorbeur, VMC ou machine ?</a><a href="/methode/">Ma méthode de notation</a></div>''',
@@ -212,7 +214,7 @@ PAGES.append(dict(path='/deshumidificateur/',crumb='Comparatif',
  body=f'''<p class="lede">Il n'y a pas un meilleur déshumidificateur dans l'absolu : il y a le bon modèle pour ta pièce. Voici mon classement calculé sur {len(ALL)} modèles étudiés, fiches fabricants à l'appui, avec la capacité toujours affichée dans ses conditions de mesure.</p>
 {why("D'abord, pourquoi un déshumidificateur plutôt qu'aérer ?","Aérer et ventiler restent le premier réflexe, et je le dis dans mon guide des alternatives. Mais quand la condensation revient malgré une aération correcte, ou que le linge sèche dedans, la machine fait ce que l'aération seule ne fait plus. Fuite ou mur malade : diagnostic d'abord, pas d'achat.")}
 {{VERDICT}}
-<div class="chips"><a href="#tableau">Tableau comparatif</a><a href="#cartes">Cartes notées</a><a href="#fonctions">Fonction par fonction</a><a href="/outils/calculateur-deshumidificateur/">Calculateur</a><a href="/methode/">Méthode</a></div>
+<div class="chips"><a href="/deshumidificateur/petit-appartement/">Petit appartement</a><a href="#tableau">Tableau comparatif</a><a href="#cartes">Cartes notées</a><a href="#fonctions">Fonction par fonction</a><a href="/outils/calculateur-deshumidificateur/">Calculateur</a><a href="/methode/">Méthode</a></div>
 <h2 id="tableau">Le tableau comparatif</h2>
 <p>Les huit modèles les mieux notés parmi ceux dont le prix français est vérifié. Regarde la colonne capacité de près : 20 L/jour à 30 °C / 80 % HR ne veut pas dire 20 litres chez toi. Les fabricants qui publient aussi le chiffre à 20 °C / 60 % HR sont les plus honnêtes, et je les récompense dans le score.</p>
 {{TABLE}}
@@ -257,7 +259,7 @@ PAGES.append(dict(path='/deshumidificateur/studio/',crumb='Studio',
       ("Peut-on dormir avec un déshumidificateur allumé ?","Oui si le bruit annoncé en mode nuit reste autour de 35-38 dB et que tu n'es pas très sensible. Sinon, programme-le avant le coucher avec l'hygrostat : l'air sec se maintient plusieurs heures."),
       ("Où placer le déshumidificateur dans un studio ?","Au sol, avec de l'espace libre autour des grilles, pas collé au mur ni derrière un meuble. Près du linge quand tu sèches, sinon plutôt au centre de la pièce."),
       ("Faut-il vider le réservoir souvent ?","Avec 2,5 L, compte un vidage tous les un à trois jours en usage normal. L'arrêt automatique évite les débordements quand tu oublies.")],
- next=[('Chambre silencieuse','Les modèles les plus discrets la nuit','/deshumidificateur/chambre-silencieux/'),('Condensation','Buée le matin : diagnostic complet','/humidite/condensation/'),('Location sans travaux','Solutions réversibles','/deshumidificateur/location/')]))
+ next=[('Petit appartement','Deux pièces, une seule machine','/deshumidificateur/petit-appartement/'),('Chambre silencieuse','Les modèles les plus discrets la nuit','/deshumidificateur/chambre-silencieux/'),('Condensation','Buée le matin : diagnostic complet','/humidite/condensation/'),('Location sans travaux','Solutions réversibles','/deshumidificateur/location/')]))
 
 PAGES.append(dict(path='/deshumidificateur/salle-de-bain-sans-fenetre/',crumb='Salle de bain sans fenêtre',
  title='Déshumidificateur salle de bain sans fenêtre',
@@ -363,6 +365,40 @@ PAGES.append(dict(path='/deshumidificateur/location/',crumb='Location',
       ("La machine va-t-elle gêner les voisins ?","Un modèle annoncé autour de 36-40 dB en vitesse basse reste discret. Évite les modèles annoncés à 48 dB si les murs sont fins.")],
  next=[('Condensation','Diagnostic avant achat','/humidite/condensation/'),('Moisissures','Quand ce n\'est plus ton problème','/humidite/moisissures/'),('Alternatives','Absorbeur, VMC, aération','/alternatives/absorbeur-vmc-aeration/')]))
 
+PAGES.append(dict(path='/deshumidificateur/petit-appartement/',crumb='Petit appartement',
+ title='Déshumidificateur petit appartement : lequel choisir ?',
+ meta='Petit appartement de 30 à 40 m², deux pièces : une seule machine, où la placer, porte ouverte ou fermée, modèles notés sur fiches fabricants.',
+ h1='Petit appartement : un déshumidificateur pour 2 pièces',
+ verdict=[('#1 Deux pièces, linge compris',ONE20),('#2 Équilibré, porte ouverte',TWO12),('#3 Léger et déplaçable',DEXD),('#4 Rapport qualité-prix',PRO)],
+ cards=[('Deux pièces, linge compris',ONE20),('Équilibré, porte ouverte',TWO12),('Léger et déplaçable',DEXD),('Rapport qualité-prix',PRO)],
+ table=[ONE20,TWO12,DEXD,PRO,ONE12,ROW16], func=[ONE20,TWO12,DEXD,PRO],
+ others=[ONE12,ROW16,COM10,SHINCO], products=[ONE20,TWO12,DEXD,PRO],
+ body=f'''<p class="author-quote"><b>Mathieu l'auteur</b> <i>« Un studio, c'est une pièce à traiter. Un petit appartement, c'en est deux, et c'est là que les gens se trompent : ils achètent la machine du studio, ferment la porte de la chambre, et s'étonnent que la buée reste. Ici, je raisonne circulation d'air entre les pièces, pas seulement litres par jour. »</i></p>
+{{VERDICT}}
+{why("D'abord, pourquoi un petit appartement n'est pas un grand studio ?","Dans un studio, tout l'air est dans la même pièce : la machine traite ce qu'elle respire. Dans un deux-pièces de 30 à 40 m², une porte fermée coupe le logement en deux volumes, et l'appareil n'assèche vraiment que la pièce où il se trouve. La question n'est donc pas seulement « quelle capacité », mais « comment l'air circule entre la pièce de vie, la chambre et la salle de bain ». Et comme partout : si l'eau entre par un mur ou si la ventilation est en panne, aucune machine ne réglera le problème, c'est un diagnostic d'abord.")}
+{criteres()}
+<h2>Les quatre choix que je recommande</h2>
+{{CARDS}}
+<h2>Porte ouverte ou porte fermée ?</h2>
+<p>Porte ouverte, une seule machine bien placée peut traiter les deux pièces à tour de rôle : l'air sec circule, l'humidité des deux volumes baisse ensemble, plus lentement. C'est le scénario où un bon 12 L/jour annoncé suffit pour 30 à 40 m² chauffés normalement, si l'humidité reste modérée. Le MeacoDry Arete Two 12L publie 5,40 L/jour à 20 °C / 60 % HR : voilà ce qu'il extrait vraiment à température de logement, et c'est ce chiffre-là qu'il faut comparer.</p>
+<p>Porte fermée la nuit, en revanche, la chambre redevient un volume séparé : la machine restée dans le séjour n'y fera presque rien. Deux options honnêtes : déplacer l'appareil dans la chambre le soir — d'où l'intérêt d'un modèle léger comme le De'Longhi DEXD214F et ses 9 kg — ou viser plus gros et traiter fort en journée, porte ouverte, pour que les deux pièces partent sèches le soir venu. C'est le terrain du MeacoDry Arete One 20L : 8,5 L/jour publiés à 20 °C / 60 % HR, et un réservoir de 4,8 L qui évite de vider en pleine session.</p>
+<h2>Où placer la machine dans un deux-pièces</h2>
+<ul><li><b>Au centre de la circulation d'air</b> : dans la pièce de vie, près de l'ouverture vers le couloir ou la chambre, jamais collée au mur ni derrière un meuble.</li>
+<li><b>Près de la source quand elle tourne</b> : devant la salle de bain porte entrouverte après la douche, près de l'étendoir quand le linge sèche, porte de la pièce fermée dans ce cas précis.</li>
+<li><b>Pas dans la chambre en permanence si le bruit gêne</b> : traite en journée et en soirée avec l'hygrostat, l'air sec se maintient plusieurs heures.</li></ul>
+<h2>Quelle capacité pour 30 à 40 m² ?</h2>
+<p>Humidité modérée, portes ouvertes, pas de linge tous les jours : 12 L/jour annoncés suffisent, à condition de choisir un modèle transparent sur ses conditions de mesure. Linge régulier, condensation tenace ou chambre fermée la nuit : monte à 14-20 L/jour annoncés, en acceptant plus de poids et de watts. Attention au chiffre de la boîte : il est mesuré à 30 °C / 80 % HR chez la plupart des fabricants, donc très au-dessus de ce que la machine extraira chez toi. Mon guide <a href="/guides/10-litres-ou-12-litres/">10 L ou 12 L</a> détaille ce piège, et le <a href="/outils/calculateur-deshumidificateur/">calculateur</a> donne ta fourchette.</p>
+{{TABLE}}
+<h2>Fonction par fonction</h2>
+{{FUNC}}
+<p>Tu n'as qu'une seule pièce ? Alors ce n'est pas cette page qu'il te faut, mais ma sélection <a href="/deshumidificateur/studio/">studio</a>, pensée pour dormir à deux mètres de la machine. Et pour le classement complet, le <a href="/deshumidificateur/">comparatif</a> note tous les modèles étudiés.</p>
+{{OTHERS}}''',
+ faq=[("Un seul déshumidificateur suffit-il pour un deux-pièces ?","Oui, si les portes restent ouvertes une bonne partie de la journée et si la capacité suit : 12 L/jour annoncés pour une humidité modérée, 14 à 20 si tu sèches du linge ou si la condensation persiste. Porte de chambre fermée la nuit, la machine doit être dans la chambre ou avoir traité fort avant le coucher."),
+      ("Faut-il laisser les portes ouvertes ?","Pour traiter les deux pièces avec une seule machine, oui, au moins pendant qu'elle tourne. Une porte fermée isole le volume : l'appareil n'assèche que sa pièce."),
+      ("12 ou 20 L/jour pour 35 m² ?","12 L/jour annoncés si l'humidité est modérée et les portes ouvertes. 20 L/jour annoncés si tu sèches du linge souvent, si la buée revient malgré une bonne aération, ou si tu veux traiter vite en journée puis arrêter la nuit."),
+      ("Où placer l'appareil entre séjour et chambre ?","Dans la pièce de vie, près du passage vers l'autre pièce, avec de l'air libre autour des grilles. Déplace-le ponctuellement devant la salle de bain ou près de l'étendoir quand la source d'humidité est là.")],
+ next=[('Studio','Une seule pièce : le choix équilibré','/deshumidificateur/studio/'),('10 L ou 12 L','Le piège des conditions de mesure','/guides/10-litres-ou-12-litres/'),('Comparatif complet','Tous les modèles notés','/deshumidificateur/')]))
+
 def guide(path,crumb,title,meta,h1,body,faq,next_,verdict_=None,cards_=None,table_=None,func_=None,others_=None,products=None):
     PAGES.append(dict(path=path,crumb=crumb,title=title,meta=meta,h1=h1,body=body,faq=faq,next=next_,
                       verdict=verdict_,cards=cards_,table=table_,func=func_,others=others_,products=products or []))
@@ -443,12 +479,40 @@ guide('/guides/capacite-litres-par-jour/','Capacité litres par jour','Déshumid
 <li><b>Salle de bain sans fenêtre</b> : 12 à 14 L/jour annoncés, l'hygrostat compte plus que la capacité.</li>
 <li><b>Séchage du linge régulier</b> : 16 à 20 L/jour annoncés, grand réservoir ou drainage.</li>
 <li><b>Pièce très humide ou grande surface</b> : 20 L/jour annoncés, en vérifiant bruit et consommation.</li></ul>
-<p>Surdimensionner n'est pas gratuit : machine plus lourde, plus bruyante, plus gourmande. Sous-dimensionner fait tourner l'appareil en continu sans atteindre la cible. Mon <a href="/outils/calculateur-deshumidificateur/">calculateur</a> te donne la fourchette selon ta pièce.</p>''',
+<p>Surdimensionner n'est pas gratuit : machine plus lourde, plus bruyante, plus gourmande. Sous-dimensionner fait tourner l'appareil en continu sans atteindre la cible. Mon <a href="/outils/calculateur-deshumidificateur/">calculateur</a> te donne la fourchette selon ta pièce, et mon guide <a href="/guides/10-litres-ou-12-litres/">10 L ou 12 L</a> tranche le cas le plus fréquent, modèles du catalogue à l'appui.</p>''',
  [("20 L/jour veut-il dire 20 litres chez moi ?","Non : ce chiffre est mesuré dans des conditions chaudes et très humides. À température de logement, attends-toi à nettement moins."),
   ("10, 12 ou 16 L/jour pour un studio ?","12 L/jour annoncés est le format équilibré pour 20 à 30 m². 10 L/jour si l'humidité est modérée, 16 si tu sèches du linge souvent."),
   ("La surface conseillée par le fabricant est-elle fiable ?","C'est une indication aux hypothèses rarement précisées. Je la cite comme telle et je dimensionne plutôt par usage et par conditions de mesure."),
   ("Pourquoi pénaliser les conditions non publiées ?","Parce qu'on ne peut pas comparer honnêtement un chiffre sans ses conditions. La transparence fait partie de mon score.")],
- [('Calculateur','Ta fourchette en 30 secondes','/outils/calculateur-deshumidificateur/'),('Comparatif','Capacité avec conditions, modèle par modèle','/deshumidificateur/'),('Technologies','Compresseur, dessiccant, Peltier','/guides/compresseur-dessiccant-peltier/')])
+ [('10 L ou 12 L','Le cas le plus fréquent, tranché','/guides/10-litres-ou-12-litres/'),('Calculateur','Ta fourchette en 30 secondes','/outils/calculateur-deshumidificateur/'),('Comparatif','Capacité avec conditions, modèle par modèle','/deshumidificateur/'),('Technologies','Compresseur, dessiccant, Peltier','/guides/compresseur-dessiccant-peltier/')])
+
+guide('/guides/10-litres-ou-12-litres/','10 L ou 12 L','10 L ou 12 L : quelle capacité de déshumidificateur ?',
+ '10 L ou 12 L par jour : conditions de mesure, capacité réelle à 20 °C, pour quelle pièce, et quand passer au 20 L.',
+ 'Déshumidificateur 10 L ou 12 L : lequel choisir ?',
+ f'''<p class="lede">Entre un 10 L et un 12 L, l'écart réel est souvent plus petit que l'écart affiché sur la boîte. Voici comment je tranche, chiffres de mon catalogue à l'appui.</p>
+{{VERDICT}}
+{why("D'abord, pourquoi l'écart affiché trompe ?","Parce que les litres par jour sont mesurés dans des conditions chaudes et très humides, le plus souvent 30 °C et 80 % d'humidité. Dans ton logement à 20 °C, la même machine extrait nettement moins. Un 12 L mesuré en conditions favorables peut donc extraire moins chez toi qu'un 10 L honnête mesuré à température de logement. Je compare donc d'abord les conditions, ensuite seulement le chiffre.")}
+<h2>Ce que valent 10 et 12 L à 20 °C</h2>
+<p>Les fabricants transparents publient la capacité à 20 °C / 60 % HR, proche de ta réalité. Dans mon catalogue, le MeacoDry Arete One 12L annonce 12,18 L/jour à 30 °C / 80 % HR, mais 5,23 L/jour à 20 °C / 60 % HR ; l'Arete Two 12L passe de 11,99 à 5,40 L/jour dans les mêmes conditions. Retiens l'ordre de grandeur : à température de logement, un « 12 L » extrait environ 5 litres par jour. Pour les 10 L du catalogue, les conditions sont moins bien publiées : le Comfee Aqua Dry annonce 10 L/jour à 30 °C / 80 % HR selon un comparateur, conditions non publiées sur sa fiche fabricant ; le Shinco YDL5-10D ne publie pas ses conditions du tout, et je le pénalise dans le score. Le Wood's MDK11, lui, annonce 10 l/24h à 30 °C / 80 % HR, proprement.</p>
+<h2>Pour quelle pièce, concrètement</h2>
+<ul><li><b>Chambre ou petite pièce, humidité modérée</b> : un 10 L/jour annoncé suffit, surtout si le bruit et le prix comptent. Le Comfee Aqua Dry et le Shinco YDL5-10D sont mes deux 10 L les mieux notés.</li>
+<li><b>Studio de 20 à 30 m², ou pièce où tu dors et vis</b> : vise 12 L/jour annoncés. C'est le format équilibré, et les meilleurs 12 L publient leur capacité à 20 °C.</li>
+<li><b>Deux pièces, portes ouvertes</b> : 12 L/jour annoncés si l'humidité reste modérée, sinon monte en gamme. Ma page <a href="/deshumidificateur/petit-appartement/">petit appartement</a> détaille le raisonnement circulation d'air.</li>
+<li><b>Linge régulier ou condensation tenace</b> : ni 10 ni 12, passe au 16-20 L/jour annoncés, grand réservoir ou drainage.</li></ul>
+<h2>Les modèles des deux camps, dans mon catalogue</h2>
+{{TABLE}}
+<h2>Quand passer directement au 20 L</h2>
+<p>Si tu sèches du linge plusieurs fois par semaine, si la buée revient malgré une aération et une ventilation correctes, ou si tu dois traiter deux pièces porte fermée à tour de rôle, le 20 L/jour annoncé évite de faire tourner un petit modèle en continu sans atteindre la cible. Mon repère dans ce format : le MeacoDry Arete One 20L, {eur(ONE20['prix'])}, qui publie 8,5 L/jour à 20 °C / 60 % HR {price_link(ONE20)}. En contrepartie, accepte plus de poids, plus de watts et un prix plus élevé : surdimensionner pour une chambre modérée, c'est payer pour rien.</p>
+<p>Le reste du raisonnement capacité est dans mon guide <a href="/guides/capacite-litres-par-jour/">litres par jour</a>, et le <a href="/outils/calculateur-deshumidificateur/">calculateur</a> traduit ta pièce en fourchette.</p>
+{{OTHERS}}''',
+ [("Un 10 L suffit-il pour un studio ?","Pour un petit studio à humidité modérée, oui. Dès 25 m², avec du linge qui sèche dedans ou une condensation tenace, un 12 L/jour annoncé est plus adapté."),
+  ("Pourquoi un 12 L n'extrait-il que 5 litres chez moi ?","Parce que le 12 L est mesuré à 30 °C et 80 % d'humidité. À 20 °C / 60 % HR, les fabricants qui publient ce chiffre annoncent environ 5,2 à 5,4 L/jour pour leurs 12 L. Ce n'est pas un défaut, c'est la physique des conditions de mesure."),
+  ("10 L pas cher ou 12 L de marque ?","Regarde d'abord la transparence : conditions de mesure publiées, bruit annoncé, garantie. Un 10 L opaque peut extraire moins qu'annoncé, un 12 L transparent te dit exactement ce qu'il fera chez toi."),
+  ("Quand faut-il passer au 20 L ?","Linge fréquent, deux pièces à traiter, condensation qui persiste malgré une bonne ventilation. Pour une seule chambre modérée, c'est surdimensionné.")],
+ [('Capacité litres/jour','Le guide complet du chiffre trompeur','/guides/capacite-litres-par-jour/'),('Petit appartement','Deux pièces, une machine','/deshumidificateur/petit-appartement/'),('Studio','Le format équilibré en pièce unique','/deshumidificateur/studio/')],
+ verdict_=[('#1 12 L le plus complet',TWO12),('#2 12 L équilibré',ONE12),('#3 10 L sérieux',COM10),('#4 10 L petit prix',SHINCO)],
+ table_=[TWO12,ONE12,PRO,AIRME,COM10,SHINCO,MDK11],
+ others_=[AIRME,MDK11], products=[TWO12,ONE12,COM10,SHINCO,AIRME,MDK11])
 
 guide('/guides/compresseur-dessiccant-peltier/','Technologies','Compresseur, dessiccant ou Peltier : trancher',
  'Quelle technologie selon la température de ta pièce : compresseur en logement chauffé, dessiccant au froid, Peltier en placard.',
@@ -631,7 +695,7 @@ guide('/mentions-legales/','Mentions légales','Mentions légales — Déshumidi
  [('À propos','Qui est Mathieu','/a-propos/'),('Méthode','La grille de notation','/methode/'),('Contact','M\'écrire','/contact/')])
 
 def main():
-    assert len(PAGES)==20, len(PAGES)
+    assert len(PAGES)==22, len(PAGES)
     for pg in PAGES:
         d=os.path.join(SITE,pg['path'].strip('/')) if pg['path']!='/' else SITE
         os.makedirs(d,exist_ok=True)
