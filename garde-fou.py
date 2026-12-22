@@ -36,6 +36,7 @@ for path,h in pages:
             if d.get('@type')=='ItemList':
                 for it in d['itemListElement']:
                     if 'image' not in it['item']: problems.append(f'{path} produit JSON-LD sans image')
+                    if 'description' not in it['item']: problems.append(f'{path} produit JSON-LD sans description')
             if d.get('@type')=='FAQPage':
                 for q in d['mainEntity']:
                     if q['name'] in faqs: problems.append(f'{path} FAQ dupliquée: {q["name"]}')

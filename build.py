@@ -122,7 +122,7 @@ def render(pg):
     if path=='/': ld.append({"@context":"https://schema.org","@type":"WebSite","name":"Déshumidificateur Appart","url":BASE})
     if pg.get('faq'): ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":__import__('re').sub('<[^>]+>','',a)}} for q,a in pg['faq']]})
     if pg.get('products'):
-        ld.append({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"Product","name":p['nom'],"image":BASE+'/assets/'+p['slug']+'.svg',**({"offers":{"@type":"Offer","price":p['prix'],"priceCurrency":"EUR"}} if p['prix'] else {})}} for i,p in enumerate(pg['products'])]})
+        ld.append({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"Product","name":p['nom'],"image":BASE+'/assets/'+p['slug']+'.svg',"description":f"Déshumidificateur {p['nom']} : {p['technologie']}. Capacité annoncée {capfmt(p['capacite'])} L/j.",**({"brand":{"@type":"Brand","name":p['marque']}} if p.get('marque') and len(p['marque'])<=30 else {}),**({"offers":{"@type":"Offer","price":p['prix'],"priceCurrency":"EUR"}} if p['prix'] else {})}} for i,p in enumerate(pg['products'])]})
     if path!='/':
         items=[{"@type":"ListItem","position":1,"name":"Accueil","item":BASE+'/'}]
         parts=[x for x in path.split('/') if x]
